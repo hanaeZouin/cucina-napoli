@@ -1,0 +1,509 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Cucina Napoli - Restaurant italien authentique à Naples. Découvrez nos pizzas, pâtes et spécialités napolitaines.">
+    <title>Cucina Napoli - Restaurant Italien 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-red: #d32f2f;
+            --primary-green: #388e3c;
+            --primary-white: #ffffff;
+            --accent-gold: #ffd700;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #333;
+            background: linear-gradient(135deg, var(--primary-white) 0%, #f5f5f5 100%);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        h1, h2, h3 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--primary-red);
+        }
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 100;
+            padding: 15px 20px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        }
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        nav .logo {
+            font-size: 2em;
+            font-weight: 700;
+            color: var(--primary-red);
+            text-shadow: 0 0 10px var(--accent-gold);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+        nav ul li {
+            margin: 0 20px;
+        }
+        nav ul li a {
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s;
+            position: relative;
+        }
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--primary-red);
+            transition: width 0.3s;
+        }
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+        .hero {
+            height: 100vh;
+            background: url('https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(211, 47, 47, 0.8), rgba(56, 142, 60, 0.6));
+            animation: parallax 10s ease-in-out infinite;
+        }
+        @keyframes parallax {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero-content {
+            z-index: 1;
+            max-width: 700px;
+            animation: fadeInUp 1s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .hero h1 {
+            font-size: 4em;
+            margin-bottom: 15px;
+            text-shadow: 0 0 20px var(--accent-gold);
+        }
+        .hero p {
+            font-size: 1.8em;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+        .btn {
+            background: linear-gradient(45deg, var(--primary-red), var(--primary-green));
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.4s;
+            margin: 0 15px;
+            display: inline-block;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.5);
+        }
+        .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 30px rgba(211, 47, 47, 0.8);
+        }
+        section {
+            padding: 100px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s ease;
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+        .menu-item {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(255, 215, 0, 0.1));
+            opacity: 0;
+            transition: opacity 0.4s;
+        }
+        .menu-item:hover::before {
+            opacity: 1;
+        }
+        .menu-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+        }
+        .menu-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+        .menu-item h3 {
+            padding: 20px;
+            color: var(--primary-red);
+            font-size: 1.5em;
+        }
+        .menu-item p {
+            padding: 0 20px;
+            color: #666;
+        }
+        .menu-item .price {
+            padding: 20px;
+            font-weight: 600;
+            color: var(--primary-green);
+            font-size: 1.2em;
+        }
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        .gallery-item {
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s;
+        }
+        .gallery-item:hover {
+            transform: scale(1.05);
+        }
+        .gallery img {
+            width: 100%;
+            height: 280px;
+            object-fit: cover;
+            filter: brightness(0.9);
+            transition: filter 0.4s;
+        }
+        .gallery-item:hover img {
+            filter: brightness(1.1) saturate(1.2);
+        }
+        .gallery .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(211, 47, 47, 0.8), rgba(56, 142, 60, 0.6));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            opacity: 0;
+            transition: opacity 0.4s;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+        .gallery-item:hover .overlay {
+            opacity: 1;
+        }
+        form {
+            max-width: 550px;
+            margin: 0 auto;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        form input, form textarea {
+            width: 100%;
+            padding: 15px;
+            margin: 15px 0;
+            border: 1px solid var(--glass-border);
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            transition: border 0.3s;
+        }
+        form input:focus, form textarea:focus {
+            border-color: var(--primary-red);
+            outline: none;
+        }
+        form button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--primary-red), var(--primary-green));
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 0 20px rgba(211, 47, 47, 0.5);
+        }
+        form button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 30px rgba(211, 47, 47, 0.8);
+        }
+        .map {
+            margin-top: 30px;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        footer {
+            background: linear-gradient(135deg, #333 0%, #222 100%);
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            position: relative;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><text fill="rgba(255,255,255,0.1)" font-size="20" y="50%">🍕</text></svg>') repeat;
+            opacity: 0.1;
+        }
+        footer .socials a {
+            margin: 0 15px;
+            color: var(--accent-gold);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        footer .socials a:hover {
+            color: var(--primary-red);
+        }
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5em; }
+            .hero p { font-size: 1.3em; }
+            nav ul { display: none; }
+            .menu-grid { grid-template-columns: 1fr; }
+            .gallery { grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); }
+            section { padding: 80px 15px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">🍕 Cucina Napoli</div>
+            <ul>
+                <li><a href="#home">Accueil</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#about">À Propos</a></li>
+                <li><a href="#reservation">Réservation</a></li>
+                <li><a href="#gallery">Galerie</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Goûtez la vraie saveur de Naples !</h1>
+            <p>Découvrez l'authenticité italienne avec nos pizzas artisanales et pâtes fraîches – une expérience 2026.</p>
+            <a href="#reservation" class="btn">Réserver maintenant</a>
+            <a href="#menu" class="btn">Voir le menu</a>
+        </div>
+    </section>
+
+    <section id="menu" class="menu">
+        <h2>Notre Menu</h2>
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Pizza Margherita">
+                <h3>Pizza Margherita</h3>
+                <p>Tomate San Marzano, mozzarella di bufala, basilic frais, huile d'olive extra vierge. Spécialité de la maison.</p>
+                <div class="price">12€</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Pâtes Carbonara">
+                <h3>Pâtes Carbonara</h3>
+                <p>Spaghetti, pancetta croustillante, œufs frais, pecorino romano, poivre noir.</p>
+                <div class="price">14€</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Tiramisu">
+                <h3>Tiramisu</h3>
+                <p>Mascarpone crémeux, café espresso, biscuits savoiardi, cacao en poudre.</p>
+                <div class="price">8€</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Vino Rosso">
+                <h3>Vino Rosso</h3>
+                <p>Vin rouge Chianti Classico, notes de cerise et d'épices, parfait avec nos plats.</p>
+                <div class="price">6€</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1551782450-17144efb5723?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Lasagne Bolognaise">
+                <h3>Lasagne Bolognaise</h3>
+                <p>Couches de pâtes, sauce bolognaise maison, béchamel, parmesan râpé.</p>
+                <div class="price">16€</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Gelato Pistacchio">
+                <h3>Gelato Pistacchio</h3>
+                <p>Glace artisanale à la pistache sicilienne, crémeuse et authentique.</p>
+                <div class="price">7€</div>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1574484284002-952d92456975?ixlib=rb-4.0.3&auto=format&fit=crop&w=320&q=80" alt="Antipasti Misti">
+                <h3>Antipasti Misti</h3>
+                <p>Assortiment d'antipasti : olives, charcuterie italienne, fromages affinés, artichauts.</p>
+                <div class="price">10€</div>
+            </div> </div> </section>
+                
+                    <section id="about" class="about">
+        <h2>À Propos de Nous</h2>
+        <p>Chez Cucina Napoli, nous célébrons la tradition italienne avec des ingrédients frais et une ambiance conviviale. Fondé en 1995, notre restaurant apporte l'authenticité de Naples directement à votre table. Venez vivre une expérience authentique napolitaine, réinventée pour 2026 avec des touches modernes et durables.</p>
+        <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Intérieur du restaurant" style="width: 100%; border-radius: 15px; margin-top: 20px; box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);">
+    </section>
+
+    <section id="reservation" class="reservation">
+        <h2>Réservation & Contact</h2>
+        <form id="reservation-form">
+            <input type="text" id="name" placeholder="Votre nom" required>
+            <input type="email" id="email" placeholder="Votre email" required>
+            <input type="date" id="date" required>
+            <input type="time" id="time" required>
+            <input type="number" id="guests" placeholder="Nombre de personnes" min="1" required>
+            <textarea id="message" placeholder="Message optionnel"></textarea>
+            <button type="submit">Réserver</button>
+        </form>
+        <p style="text-align: center; margin-top: 20px;">Adresse: Via Toledo 123, Naples, Italie<br>Téléphone: +39 081 123 4567<br>Email: info@cucinanapoli.it</p>
+        <div class="map">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3023.123456789012!2d14.268124!3d40.851774!2m3!1f0!2f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x133b085f8b8b8b8b%3A0x1234567890abcdef!2sNaples%2C%20Italy!5e0!3m2!1sen!2sus!4v1640000000000!5m2!1sen!2sus" width="100%" height="300" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+        </div>
+    </section>
+
+    <section id="gallery" class="gallery">
+        <h2>Galerie Instagram</h2>
+        <div class="gallery">
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&q=80" alt="Plat 1">
+                <div class="overlay">Pizza Margherita</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1621996346565-e3dbc353d2e5?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&q=80" alt="Plat 2">
+                <div class="overlay">Pâtes Carbonara</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&q=80" alt="Plat 3">
+                <div class="overlay">Tiramisu</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&q=80" alt="Plat 4">
+                <div class="overlay">Vino Rosso</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1551782450-17144efb5723?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&q=80" alt="Plat 5">
+                <div class="overlay">Lasagne</div>
+            </div>
+            <div class="gallery-item">
+                <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ca4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=280&q=80" alt="Plat 6">
+                <div class="overlay">Gelato</div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Cucina Napoli. Tous droits réservés.</p>
+        <div class="socials">
+            <a href="https://www.instagram.com/cucina.napoli">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">TikTok</a>
+        </div>
+        <p>Horaires: Lun-Dim 11h-23h<br>Adresse: Via Toledo 123, Naples, Italie</p>
+    </footer>
+
+    <script>
+        // Animations de fade-in au scroll avec stagger
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.classList.add('visible');
+                    }, index * 200);
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(section => observer.observe(section));
+
+        // Validation et soumission du formulaire avec animation
+        document.getElementById('reservation-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const date = document.getElementById('date').value;
+            const time = document.getElementById('time').value;
+            const guests = document.getElementById('guests').value;
+            if (name && email && date && time && guests) {
+                alert(`Réservation confirmée pour ${name} le ${date} à ${time} pour ${guests} personne(s). Nous vous contacterons bientôt ! Merci pour votre choix Cucina Napoli 2026.`);
+                this.reset();
+            } else {
+                alert('Veuillez remplir tous les champs requis.');
+            }
+        });
+
+        // Animation supplémentaire pour les éléments de menu au hover
+        const menuItems = document.querySelectorAll('.menu-item');
+        menuItems.forEach(item => {
+            item.addEventListener('mouseenter', () => {
+                item.style.transform = 'translateY(-15px) rotate(1deg)';
+            });
+            item.addEventListener('mouseleave', () => {
+                item.style.transform = 'translateY(0) rotate(0deg)';
+            });
+        });
+    </script>
+</body>
+</html>
